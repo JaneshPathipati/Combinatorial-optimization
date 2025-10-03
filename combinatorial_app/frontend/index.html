@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combinatorial Optimization Framework</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23007acc'/><text y='75' x='50' text-anchor='middle' font-size='70' fill='white' font-family='sans-serif'>C</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Combinatorial Optimization Framework</h1>
+            <p>Algorithm Performance Benchmarking System</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Input Panel -->
+            <div class="panel input-panel">
+                <h2>Problem Configuration</h2>
+                
+                <!-- Problem Type Selection -->
+                <div class="form-group">
+                    <label for="problemType">Problem Type:</label>
+                    <select id="problemType" onchange="switchProblemType()">
+                        <option value="knapsack">Knapsack Problem</option>
+                        <option value="tsp">Traveling Salesman Problem</option>
+                        <option value="graph_matching">Graph Matching (Bipartite)</option>
+                    </select>
+                </div>
+
+                <!-- Solver Selection -->
+                <div class="form-group">
+                    <label for="solver">Solver Algorithm:</label>
+                    <select id="solver">
+                        <option value="greedy">Greedy (Fast)</option>
+                        <option value="dp">Dynamic Programming (Optimal)</option>
+                        <option value="backtracking">Backtracking (Exhaustive)</option>
+                        <option value="branch_and_bound">Branch & Bound</option>
+                        <option value="divide_and_conquer">Divide & Conquer</option>
+                    </select>
+                </div>
+
+                <!-- Dataset Loader -->
+                <div class="form-group">
+                    <label for="useDataset">
+                        <input type="checkbox" id="useDataset" onchange="toggleDatasetMode()"> 
+                        Use Benchmark Dataset
+                    </label>
+                    <select id="datasetSelector" style="display:none; margin-top:10px;" onchange="loadDataset()">
+                        <option value="">Select dataset...</option>
+                    </select>
+                </div>
+
+                <!-- Knapsack Inputs -->
+                <div id="knapsackInputs" class="problem-inputs">
+                    <h3>Knapsack Parameters</h3>
+                    
+                    <div class="form-group">
+                        <label for="weights">Weights (comma-separated):</label>
+                        <input type="text" id="weights" placeholder="e.g., 10, 20, 30" value="10, 20, 30, 40, 50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="values">Values (comma-separated):</label>
+                        <input type="text" id="values" placeholder="e.g., 60, 100, 120" value="60, 100, 120, 140, 180">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Capacity:</label>
+                        <input type="number" id="capacity" placeholder="e.g., 50" value="50">
+                    </div>
+                </div>
+
+                <!-- TSP Inputs -->
+                <div id="tspInputs" class="problem-inputs" style="display: none;">
+                    <h3>TSP Parameters</h3>
+                    
+                    <div class="form-group">
+                        <label for="numCities">Number of Cities:</label>
+                        <input type="number" id="numCities" placeholder="e.g., 5" value="5" min="3" max="10" onchange="generateCityInputs()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Distance Matrix:</label>
+                        <button type="button" onclick="generateRandomMatrix()" class="btn-secondary">Generate Random Matrix</button>
+                        <div id="matrixContainer"></div>
+                    </div>
+                </div>
+
+                <!-- Graph Matching Inputs -->
+                <div id="graphMatchingInputs" class="problem-inputs" style="display: none;">
+                    <h3>Graph Matching Parameters</h3>
+                    
+                    <div class="form-group">
+                        <label for="matchingRows">Rows (Left Vertices):</label>
+                        <input type="number" id="matchingRows" placeholder="e.g., 4" value="4" min="2" max="8" onchange="generateMatchingMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="matchingCols">Columns (Right Vertices):</label>
+                        <input type="number" id="matchingCols" placeholder="e.g., 4" value="4" min="2" max="8" onchange="generateMatchingMatrix()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cost/Weight Matrix:</label>
+                        <button type="button" onclick="generateRandomMatchingMatrix()" class="btn-secondary">Generate Random Matrix</button>
+                        <div id="matchingMatrixContainer"></div>
+                    </div>
+                </div>
+
+                <!-- Time Limit -->
+                <div class="form-group">
+                    <label for="timeLimit">Time Limit (seconds, optional):</label>
+                    <input type="number" id="timeLimit" placeholder="Leave empty for no limit" step="0.1" min="0.1">
+                </div>
+
+                <!-- Solve Button -->
+                <button onclick="solveProblem()" class="btn-primary">Solve Problem</button>
+
+                <!-- Benchmarking Section -->
+                <div class="benchmark-section" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #eee;">
+                    <h3>Performance Benchmarking</h3>
+                    <p style="font-size: 0.9em; color: #666;">Compare all solvers on current or benchmark datasets</p>
+                    
+                    <button onclick="runComparison()" class="btn-secondary" style="margin-right: 10px;">
+                        Compare All Solvers
+                    </button>
+                    <button onclick="runBatchBenchmark()" class="btn-secondary">
+                        Run Batch Benchmark
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="panel results-panel">
+                <h2>Results</h2>
+                
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Solving...</p>
+                </div>
+
+                <div id="results" style="display: none;">
+                    <!-- Solution Info -->
+                    <div id="solutionInfo" class="solution-info"></div>
+
+                    <!-- Visualization -->
+                    <div id="visualization" class="visualization"></div>
+                </div>
+
+                <div id="error" class="error" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Combinatorial Optimization Framework | 3 Problems • 5 Algorithms • Real-time Benchmarking</p>
+            <p style="margin-top: 8px; font-size: 0.9em; opacity: 0.7;">Knapsack • TSP • Graph Matching | Greedy • DP • Backtracking • Branch & Bound • Divide & Conquer</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+

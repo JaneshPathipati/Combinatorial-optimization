@@ -1,0 +1,463 @@
+/* Global Styles - Cursor UI Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1e1e1e;
+    min-height: 100vh;
+    padding: 20px;
+    color: #cccccc;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    background: #252526;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #3e3e42;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #cccccc;
+    font-size: 1.1em;
+}
+
+/* Content Layout */
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* Panel Styles */
+.panel {
+    background: #252526;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #3e3e42;
+}
+
+.panel h2 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #007acc;
+}
+
+.panel h3 {
+    color: #ffffff;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #3e3e42;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.2s;
+    background: #2d2d30;
+    color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #007acc;
+    background: #1e1e1e;
+}
+
+/* Button Styles */
+.btn-primary,
+.btn-secondary {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background: #007acc;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #0e639c;
+}
+
+.btn-primary:active {
+    background: #005a9e;
+}
+
+.btn-secondary {
+    background: #2d2d30;
+    color: #ffffff;
+    border: 1px solid #3e3e42;
+}
+
+.btn-secondary:hover {
+    background: #3e3e42;
+    border-color: #007acc;
+}
+
+/* Matrix Table */
+.matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #2d2d30;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #3e3e42;
+}
+
+.matrix-table th {
+    background: #007acc;
+    color: #ffffff;
+    padding: 10px;
+    font-weight: 700;
+    text-align: center;
+    font-size: 14px;
+}
+
+.matrix-table td {
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #3e3e42;
+    background: #2d2d30;
+}
+
+.matrix-table input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #3e3e42;
+    border-radius: 2px;
+    text-align: center;
+    background: #1e1e1e;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.matrix-table input:focus {
+    border-color: #007acc;
+    background: #2d2d30;
+    outline: none;
+}
+
+.matrix-table input:disabled {
+    background: #1e1e1e;
+    color: #666;
+    border-color: #3e3e42;
+}
+
+/* Loading Spinner */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.spinner {
+    border: 4px solid #3e3e42;
+    border-top: 4px solid #007acc;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Results Display */
+.solution-info {
+    margin-bottom: 25px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    margin: 10px 0;
+    background: #2d2d30;
+    border-radius: 4px;
+    border-left: 3px solid #007acc;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.info-value {
+    color: #007acc;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* Visualization */
+.visualization {
+    margin-top: 25px;
+}
+
+/* Knapsack Items */
+.knapsack-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.item {
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #3e3e42;
+    transition: all 0.2s;
+    background: #2d2d30;
+}
+
+.item.selected {
+    background: #264f78;
+    border-color: #007acc;
+}
+
+.item.not-selected {
+    background: #2d2d30;
+    border-color: #3e3e42;
+    opacity: 0.7;
+}
+
+.item-info {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.item-detail {
+    margin: 8px 0;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.item.selected .item-detail {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Error Display */
+.error {
+    background: #3e1e1e;
+    color: #f48771;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 20px;
+    border: 1px solid #5a1d1d;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Footer */
+footer {
+    background: #252526;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: #cccccc;
+    border: 1px solid #3e3e42;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .knapsack-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Canvas for TSP */
+canvas {
+    background: #2d2d30;
+    border-radius: 4px;
+    margin: 15px auto;
+    display: block;
+    border: 1px solid #3e3e42;
+}
+
+/* Benchmark Section */
+.benchmark-section {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 4px;
+    border: 1px solid #3e3e42;
+    margin-top: 20px;
+}
+
+.benchmark-section h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.benchmark-section p {
+    color: #cccccc;
+}
+
+/* Table Styles for Comparison */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #2d2d30;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #3e3e42;
+}
+
+table thead tr {
+    background: #007acc;
+    color: #ffffff;
+}
+
+table th {
+    padding: 15px;
+    font-weight: 700;
+    text-align: left;
+    font-size: 15px;
+}
+
+table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #3e3e42;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+table tbody tr {
+    transition: all 0.2s;
+}
+
+table tbody tr:hover {
+    background: #264f78;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Quality Score Highlighting */
+table td strong {
+    color: #007acc;
+    font-weight: 700;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4e4e4e;
+}
+
+/* Input placeholders */
+::placeholder {
+    color: #6a6a6a;
+    opacity: 1;
+}
+
+/* Ensure inputs with values are highly visible */
+input[type="number"]:not(:placeholder-shown),
+input[type="text"]:not(:placeholder-shown) {
+    font-weight: 600;
+}
+
+/* Select dropdown */
+select option {
+    background: #2d2d30;
+    color: #ffffff;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    accent-color: #007acc;
+    cursor: pointer;
+}
+
+/* Additional polish */
+.panel:hover {
+    border-color: #007acc;
+    transition: all 0.2s;
+}
+
+/* Matrix container */
+#matrixContainer,
+#matchingMatrixContainer {
+    background: #1e1e1e;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 10px;
+    border: 1px solid #3e3e42;
+}

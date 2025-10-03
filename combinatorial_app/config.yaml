@@ -1,0 +1,152 @@
+# Combinatorial Optimization Framework Configuration
+
+# Server settings
+server:
+  host: "0.0.0.0"
+  port: 5000
+  debug: true
+  cors_enabled: true
+
+# Solver settings
+solvers:
+  available:
+    - greedy
+    - dp
+    - backtracking
+    - branch_and_bound
+    - divide_and_conquer
+
+  default_time_limit: 60.0  # seconds
+
+  # Solver-specific parameters
+  greedy:
+    local_search: true
+    max_iterations: 1000
+
+  dp:
+    use_memoization: true
+    max_table_size: 1000000
+
+  backtracking:
+    pruning_enabled: true
+
+  branch_and_bound:
+    bound_type: "tight"  # tight or loose
+
+  divide_and_conquer:
+    min_subproblem_size: 5
+    merge_strategy: "optimal"
+
+# Problem settings
+problems:
+  available:
+    - knapsack
+    - tsp
+    - graph_matching
+
+  # Default problem sizes for testing
+  test_sizes:
+    small: [5, 8, 10]
+    medium: [15, 20, 25]
+    large: [30, 40, 50]
+    xlarge: [75, 100]
+
+  # Problem-specific settings
+  knapsack:
+    default_capacity_ratio: 0.5
+    value_range: [1, 100]
+    weight_range: [1, 50]
+
+  tsp:
+    distance_type: "euclidean"  # euclidean or random
+    grid_size: 100
+    use_coordinates: true
+
+  graph_matching:
+    default_maximize: true
+    value_range: [1, 100]
+
+# Dataset settings
+datasets:
+  data_directory: "data"
+  auto_create_samples: true
+
+  benchmark_sets:
+    - name: "quick_test"
+      problems:
+        - type: "knapsack"
+          size: 10
+        - type: "tsp"
+          size: 8
+        - type: "graph_matching"
+          size: 8
+
+    - name: "comprehensive"
+      problems:
+        - type: "knapsack"
+          sizes: [10, 20, 30, 50]
+        - type: "tsp"
+          sizes: [8, 10, 12, 15]
+        - type: "graph_matching"
+          sizes: [8, 10, 12, 15]
+
+# Benchmark settings
+benchmark:
+  time_limit: 60.0
+  repetitions: 3  # Number of times to run each test
+  warmup_runs: 1  # Warmup iterations before timing
+
+  metrics:
+    - objective_value
+    - time_elapsed
+    - nodes_explored
+    - memory_usage
+
+  export:
+    formats: ["json", "csv", "html"]
+    directory: "results"
+    include_raw_data: true
+    generate_plots: true
+
+# Visualization settings
+visualization:
+  enabled: true
+
+  plot_types:
+    - performance_comparison
+    - time_vs_size
+    - quality_vs_time
+    - solver_heatmap
+
+  export_format: "png"
+  dpi: 300
+  figure_size: [10, 6]
+
+  colors:
+    greedy: "#FF6B6B"
+    dp: "#4ECDC4"
+    backtracking: "#45B7D1"
+    branch_and_bound: "#FFA07A"
+    divide_and_conquer: "#98D8C8"
+
+# Logging settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/optimization.log"
+  console_output: true
+
+# Performance settings
+performance:
+  max_memory_mb: 4096
+  parallel_execution: false
+  num_workers: 4
+  cache_enabled: true
+  cache_size_mb: 512
+
+# Experiment settings
+experiments:
+  save_intermediate_results: true
+  checkpoint_interval: 300  # seconds
+  auto_resume: true
+  random_seed: 42
